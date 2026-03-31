@@ -1,0 +1,32 @@
+# SUMO Interface
+sumolib
+traci
+
+# Deep Learning & AI
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+opencv-python>=4.8.0
+pillow>=9.5.0
+
+# Reinforcement Learning
+stable-baselines3>=2.0.0
+gymnasium>=0.28.0
+sb3-contrib
+
+# Computer Vision & Tracking
+filterpy>=1.4.5
+scikit-image>=0.21.0
+scipy>=1.10.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Utilities
+tqdm>=4.65.0
+pyyaml>=6.0

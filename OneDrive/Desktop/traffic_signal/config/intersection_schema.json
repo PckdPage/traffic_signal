@@ -1,0 +1,51 @@
+{
+  "intersection_id": "custom_001",
+  "type": "4way",
+  "directions": {
+    "north": {
+      "exists": true,
+      "num_lanes": 2,
+      "turns": {
+        "straight": true,
+        "left": true,
+        "right": false
+      },
+      "is_oneway": false,
+      "oneway_direction": null
+    },
+    "east": {
+      "exists": true,
+      "num_lanes": 3,
+      "turns": {
+        "straight": true,
+        "left": true,
+        "right": true
+      },
+      "is_oneway": false,
+      "oneway_direction": null
+    },
+    "south": {
+      "exists": true,
+      "num_lanes": 1,
+      "turns": {
+        "straight": false,
+        "left": false,
+        "right": false
+      },
+      "is_oneway": true,
+      "oneway_direction": "incoming"
+    },
+    "west": {
+      "exists": true,
+      "num_lanes": 2,
+      "turns": {
+        "straight": true,
+        "left": false,
+        "right": true
+      },
+      "is_oneway": false,
+      "oneway_direction": null
+    }
+  },
+  "traffic_mode": "medium"
+}

@@ -1,0 +1,50 @@
+{
+  "intersection_type": "4way",
+  "description": "Standard 4-way intersection for Nepal traffic (left-lane driving)",
+  "lanes": {
+    "north": {
+      "incoming": ["north_straight", "north_left", "north_right"],
+      "outgoing": ["to_south"]
+    },
+    "east": {
+      "incoming": ["east_straight", "east_left", "east_right"],
+      "outgoing": ["to_west"]
+    },
+    "south": {
+      "incoming": ["south_straight", "south_left", "south_right"],
+      "outgoing": ["to_north"]
+    },
+    "west": {
+      "incoming": ["west_straight", "west_left", "west_right"],
+      "outgoing": ["to_east"]
+    }
+  },
+  "signal_phases": [
+    {
+      "id": 0,
+      "name": "North-South Green",
+      "duration": 30,
+      "state": "GGGrrrGGGrrr"
+    },
+    {
+      "id": 1,
+      "name": "North-South Left Turn",
+      "duration": 15,
+      "state": "rGrrrrGrrrrr"
+    },
+    {
+      "id": 2,
+      "name": "East-West Green",
+      "duration": 30,
+      "state": "rrrGGGrrrGGG"
+    },
+    {
+      "id": 3,
+      "name": "East-West Left Turn",
+      "duration": 15,
+      "state": "rrrrGrrrrrGr"
+    }
+  ],
+  "yellow_time": 3,
+  "all_red_time": 2
+}

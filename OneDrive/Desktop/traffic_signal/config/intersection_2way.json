@@ -1,0 +1,38 @@
+{
+  "intersection_type": "2way",
+  "description": "T-junction intersection for Nepal traffic (left-lane driving)",
+  "lanes": {
+    "north": {
+      "incoming": ["north_straight", "north_left"],
+      "outgoing": ["to_south"]
+    },
+    "east": {
+      "incoming": ["east_straight", "east_right"],
+      "outgoing": ["to_west"]
+    },
+    "south": {
+      "incoming": [],
+      "outgoing": ["to_north"]
+    },
+    "west": {
+      "incoming": [],
+      "outgoing": ["to_east"]
+    }
+  },
+  "signal_phases": [
+    {
+      "id": 0,
+      "name": "North-South Green",
+      "duration": 30,
+      "state": "GGrrGGrr"
+    },
+    {
+      "id": 1,
+      "name": "East-West Green",
+      "duration": 30,
+      "state": "rrGGrrGG"
+    }
+  ],
+  "yellow_time": 3,
+  "all_red_time": 2
+}

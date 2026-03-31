@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Configure Intersection{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>🚦 Configure New Intersection</h2>
+    
+    <form method="POST" class="mt-4">
+        <div class="mb-3">
+            <label for="name" class="form-label">Intersection Name</label>
+            <input type="text" class="form-control" id="name" name="name" required 
+                   placeholder="e.g., Maitighar Junction">
+        </div>
+        
+        <div class="mb-3">
+            <label for="type" class="form-label">Intersection Type</label>
+            <select class="form-select" id="type" name="intersection_type" required>
+                <option value="3way">3-Way (Y-Junction)</option>
+                <option value="4way" selected>4-Way (Cross)</option>
+            </select>
+            <div class="form-text">Note: 3-way and 4-way intersections are optimized for Nepal traffic conditions</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="traffic_mode" class="form-label">Traffic Mode</label>
+            <select class="form-select" id="traffic_mode" name="traffic_mode" required>
+                <option value="normal" selected>Normal - Typical daily traffic</option>
+                <option value="medium">Medium - Busy periods</option>
+                <option value="heavy">Heavy - Rush hour conditions</option>
+            </select>
+            <div class="form-text">Each mode has a dedicated AI model trained specifically for that traffic level</div>
+        </div>
+        
+        <h5 class="mt-4">Turn Restrictions</h5>
+        <p class="text-muted">Configure allowed turn movements (all enabled by default for Nepal left-hand traffic)</p>
+        
+        <!-- North -->
+        <div class="card mb-2">
+            <div class="card-body">
+                <h6>🔵 North</h6>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="north_straight" id="north_straight" checked>
+                    <label class="form-check-label" for="north_straight">Straight</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="north_left" id="north_left" checked>
+                    <label class="form-check-label" for="north_left">Left</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="north_right" id="north_right" checked>
+                    <label class="form-check-label" for="north_right">Right</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- East -->
+        <div class="card mb-2">
+            <div class="card-body">
+                <h6>🟢 East</h6>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="east_straight" id="east_straight" checked>
+                    <label class="form-check-label" for="east_straight">Straight</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="east_left" id="east_left" checked>
+                    <label class="form-check-label" for="east_left">Left</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="east_right" id="east_right" checked>
+                    <label class="form-check-label" for="east_right">Right</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- South (only for 4-way) -->
+        <div class="card mb-2" id="south-card">
+            <div class="card-body">
+                <h6>🟡 South</h6>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="south_straight" id="south_straight" checked>
+                    <label class="form-check-label" for="south_straight">Straight</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="south_left" id="south_left" checked>
+                    <label class="form-check-label" for="south_left">Left</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="south_right" id="south_right" checked>
+                    <label class="form-check-label" for="south_right">Right</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- West -->
+        <div class="card mb-2">
+            <div class="card-body">
+                <h6>🔴 West</h6>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="west_straight" id="west_straight" checked>
+                    <label class="form-check-label" for="west_straight">Straight</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="west_left" id="west_left" checked>
+                    <label class="form-check-label" for="west_left">Left</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="west_right" id="west_right" checked>
+                    <label class="form-check-label" for="west_right">Right</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i> Create Intersection
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+// Show/hide South options based on intersection type
+document.getElementById('type').addEventListener('change', function() {
+    const southCard = document.getElementById('south-card');
+    if (this.value === '4way') {
+        southCard.style.display = 'block';
+    } else {
+        southCard.style.display = 'none';
+    }
+});
+
+// Initialize on page load
+window.addEventListener('load', function() {
+    const type = document.getElementById('type').value;
+    const southCard = document.getElementById('south-card');
+    if (type !== '4way') {
+        southCard.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

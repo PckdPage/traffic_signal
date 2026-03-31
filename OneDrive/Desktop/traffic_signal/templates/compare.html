@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Compare Results{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="/intersection/{{ intersection.id }}" class="btn btn-outline-secondary mb-3">
+            ← Back to Intersection
+        </a>
+        <h2>Performance Comparison</h2>
+        <p class="text-muted">{{ intersection.name }} - Baseline vs AI (DQN)</p>
+    </div>
+</div>
+
+<!-- Improvement Summary -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Waiting Time</h6>
+                <h2 class="text-{{ 'success' if improvements['waiting_time'] > 0 else 'danger' }}">
+                    {{ "%.1f"|format(improvements['waiting_time']) }}%
+                </h2>
+                <p class="mb-0">{{ 'Improvement' if improvements['waiting_time'] > 0 else 'Decline' }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Queue Length</h6>
+                <h2 class="text-{{ 'success' if improvements['queue_length'] > 0 else 'danger' }}">
+                    {{ "%.1f"|format(improvements['queue_length']) }}%
+                </h2>
+                <p class="mb-0">{{ 'Improvement' if improvements['queue_length'] > 0 else 'Decline' }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Throughput</h6>
+                <h2 class="text-{{ 'success' if improvements['throughput'] > 0 else 'danger' }}">
+                    {{ "%.1f"|format(improvements['throughput']) }}%
+                </h2>
+                <p class="mb-0">{{ 'Improvement' if improvements['throughput'] > 0 else 'Decline' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Comparison -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Detailed Metrics</h5>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Baseline</th>
+                                <th>AI (DQN)</th>
+                                <th>Difference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Avg Waiting Time</strong></td>
+                                <td>{{ "%.2f"|format(baseline.avg_waiting_time) }}s</td>
+                                <td>{{ "%.2f"|format(ai.avg_waiting_time) }}s</td>
+                                <td class="text-{{ 'success' if ai.avg_waiting_time < baseline.avg_waiting_time else 'danger' }}">
+                                    {{ "%.2f"|format(baseline.avg_waiting_time - ai.avg_waiting_time) }}s
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max Queue Length</strong></td>
+                                <td>{{ baseline.max_queue_length }} vehicles</td>
+                                <td>{{ ai.max_queue_length }} vehicles</td>
+                                <td class="text-{{ 'success' if ai.max_queue_length < baseline.max_queue_length else 'danger' }}">
+                                    {{ baseline.max_queue_length - ai.max_queue_length }} vehicles
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Throughput</strong></td>
+                                <td>{{ baseline.total_throughput }} vehicles</td>
+                                <td>{{ ai.total_throughput }} vehicles</td>
+                                <td class="text-{{ 'success' if ai.total_throughput > baseline.total_throughput else 'danger' }}">
+                                    +{{ ai.total_throughput - baseline.total_throughput }} vehicles
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {{ comparison_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

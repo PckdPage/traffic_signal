@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car"        length="4.5"  maxSpeed="13.888" accel="2.6" decel="4.5" sigma="0.5"/>
+    <vType id="motorcycle" length="2.0"  maxSpeed="16.666" accel="3.0" decel="5.0" sigma="0.5"/>
+    <vType id="bus"        length="12.0" maxSpeed="11.111" accel="1.2" decel="4.0" sigma="0.5"/>
+    <vType id="truck"      length="10.0" maxSpeed="9.722"  accel="1.0" decel="4.0" sigma="0.5"/>
+    <route id="route_n_w" edges="north_in west_out"/>
+    <route id="route_e_w" edges="east_in west_out"/>
+    <route id="route_e_s" edges="east_in south_out"/>
+    <route id="route_e_n" edges="east_in north_out"/>
+    <route id="route_s_n" edges="south_in north_out"/>
+    <route id="route_s_w" edges="south_in west_out"/>
+    <route id="route_s_e" edges="south_in east_out"/>
+    <route id="route_w_n" edges="west_in north_out"/>
+    <flow id="flow_0" type="car" route="route_n_w" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_1" type="motorcycle" route="route_n_w" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_2" type="bus" route="route_n_w" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_3" type="truck" route="route_n_w" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_4" type="car" route="route_e_w" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_5" type="motorcycle" route="route_e_w" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_6" type="bus" route="route_e_w" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_7" type="truck" route="route_e_w" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_8" type="car" route="route_e_s" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_9" type="motorcycle" route="route_e_s" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_10" type="bus" route="route_e_s" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_11" type="truck" route="route_e_s" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_12" type="car" route="route_e_n" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_13" type="motorcycle" route="route_e_n" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_14" type="bus" route="route_e_n" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_15" type="truck" route="route_e_n" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_16" type="car" route="route_s_n" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_17" type="motorcycle" route="route_s_n" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_18" type="bus" route="route_s_n" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_19" type="truck" route="route_s_n" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_20" type="car" route="route_s_w" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_21" type="motorcycle" route="route_s_w" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_22" type="bus" route="route_s_w" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_23" type="truck" route="route_s_w" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_24" type="car" route="route_s_e" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_25" type="motorcycle" route="route_s_e" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_26" type="bus" route="route_s_e" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_27" type="truck" route="route_s_e" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+    <flow id="flow_28" type="car" route="route_w_n" begin="0" end="3600" probability="0.075" departLane="best" departSpeed="max"/>
+    <flow id="flow_29" type="motorcycle" route="route_w_n" begin="0" end="3600" probability="0.0525" departLane="best" departSpeed="max"/>
+    <flow id="flow_30" type="bus" route="route_w_n" begin="0" end="3600" probability="0.015" departLane="best" departSpeed="max"/>
+    <flow id="flow_31" type="truck" route="route_w_n" begin="0" end="3600" probability="0.0075" departLane="best" departSpeed="max"/>
+</routes>

@@ -1,0 +1,44 @@
+{
+  "intersection_type": "3way",
+  "description": "Y-junction intersection for Nepal traffic",
+  "lanes": {
+    "north": {
+      "incoming": ["north_straight", "north_left", "north_right"],
+      "outgoing": ["to_south"]
+    },
+    "east": {
+      "incoming": ["east_straight", "east_left"],
+      "outgoing": ["to_west"]
+    },
+    "south": {
+      "incoming": [],
+      "outgoing": ["to_north"]
+    },
+    "west": {
+      "incoming": ["west_straight", "west_right"],
+      "outgoing": ["to_east"]
+    }
+  },
+  "signal_phases": [
+    {
+      "id": 0,
+      "name": "North Green",
+      "duration": 30,
+      "state": "GGGrrrGGGrrr"
+    },
+    {
+      "id": 1,
+      "name": "East Green",
+      "duration": 25,
+      "state": "rrrGGGrrrGGG"
+    },
+    {
+      "id": 2,
+      "name": "West Green",
+      "duration": 25,
+      "state": "rrrrrrGGGGGG"
+    }
+  ],
+  "yellow_time": 3,
+  "all_red_time": 2
+}

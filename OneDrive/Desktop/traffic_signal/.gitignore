@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data files
+data/screenshots/*.jpg
+data/screenshots/*.png
+data/models/*.pt
+data/models/*.zip
+data/logs/*.log
+
+# SUMO generated files
+*.log
+*.xml~
+sumo/networks/*.nod.xml
+sumo/networks/*.edg.xml
+sumo/networks/*.con.xml
+
+# Results
+results/plots/*.png
+results/reports/*.txt
+results/metrics/*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tool dirs
+.antigravity/
+.cursor/
+.claude/
+AppData/
+
+# Flask instance / DB
+instance/
+*.db
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb

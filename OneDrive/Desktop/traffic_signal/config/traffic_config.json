@@ -1,0 +1,47 @@
+{
+  "traffic_modes": {
+    "normal": {
+      "vehicle_per_hour": 150,
+      "flow_probability": 0.15,
+      "description": "Normal  traffic"
+    },
+    "medium": {
+      "vehicle_per_hour": 300,
+      "flow_probability": 0.3,
+      "description": "Medium  traffic"
+    },
+    "heavy": {
+      "vehicle_per_hour": 500,
+      "flow_probability": 0.4,
+      "description": "Heavy  traffic"
+    }
+  },
+  "vehicle_types": {
+    "car": {
+      "probability": 0.5,
+      "length": 4.5,
+      "max_speed": 50
+    },
+    "motorcycle": {
+      "probability": 0.35,
+      "length": 2.0,
+      "max_speed": 60
+    },
+    "bus": {
+      "probability": 0.1,
+      "length": 12.0,
+      "max_speed": 40
+    },
+    "truck": {
+      "probability": 0.05,
+      "length": 10.0,
+      "max_speed": 35
+    }
+  },
+  "nepal_settings": {
+    "driving_side": "left",
+    "default_mode": "normal",
+    "peak_hours": [7, 8, 9, 17, 18, 19],
+    "simulation_duration": 3600
+  }
+}

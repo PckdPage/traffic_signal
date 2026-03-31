@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "avg_waiting_time": 6.62341670675004,
+    "max_queue": 10,
+    "throughput": 0
+  },
+  "ai": {
+    "avg_waiting_time": 0.13451519159852493,
+    "max_queue": 4,
+    "throughput": 0
+  },
+  "improvements": {
+    "waiting_time_reduction": 97.96909665276777,
+    "throughput_increase": 0.0
+  }
+}

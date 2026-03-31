@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Simulation Results{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="/intersection/{{ intersection.id }}" class="btn btn-outline-secondary mb-3">
+            ← Back to Intersection
+        </a>
+        <h2>Simulation Results</h2>
+        <p class="text-muted">
+            {{ intersection.name }} • 
+            <span class="badge bg-{{ 'success' if simulation.control_type == 'ai' else 'secondary' }}">
+                {{ simulation.control_type|upper }}
+            </span> • 
+            Completed: {{ simulation.completed_at.strftime('%Y-%m-%d %H:%M:%S') }}
+        </p>
+    </div>
+</div>
+
+<!-- Summary Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value">{{ "%.2f"|format(simulation.avg_waiting_time) }}s</div>
+            <div class="stat-label">Avg Waiting Time</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value">{{ simulation.max_queue_length }}</div>
+            <div class="stat-label">Max Queue Length</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-value">{{ simulation.total_throughput }}</div>
+            <div class="stat-label">Vehicles Passed</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {{ waiting_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {{ queue_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="row">
+    <div class="col-12">
+        <a href="/export/{{ simulation.id }}" class="btn btn-success">
+            Export as CSV
+        </a>
+        <a href="/compare/{{ intersection.id }}" class="btn btn-primary">
+            Compare with Other Results
+        </a>
+    </div>
+</div>
+{% endblock %}
